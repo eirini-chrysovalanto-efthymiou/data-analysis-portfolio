@@ -1,0 +1,26 @@
+name: Portfolio checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: LabScope tests
+        working-directory: "Εφαρμογές ανάλυσης δεδομένων - Πορτοφόλιο/LabScope"
+        run: |
+          python3 -m pip install -r requirements.txt
+          python3 -m unittest discover -s tests -v
+      - name: SignalScope tests
+        working-directory: "Εφαρμογές ανάλυσης δεδομένων - Πορτοφόλιο/SignalScope"
+        run: python3 -m unittest discover -s tests -v
+      - name: Retail BI tests
+        working-directory: "Εφαρμογές ανάλυσης δεδομένων - Πορτοφόλιο/Retail-BI"
+        run: python3 -m unittest discover -s tests -v
